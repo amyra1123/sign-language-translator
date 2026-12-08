@@ -1,11 +1,13 @@
-import pandas as pd, pickle
+import pandas as pd, pickle, os
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, accuracy_score
 
-df = pd.read_csv("data.csv", header=None)
-X, y = df.iloc[:, :-1], df.iloc[:, -1]
+files = [f for f in ["data.csv", "my_data.csv"] if os.path.exists(f)]
+df = pd.concat([pd.read_csv(f, header=None) for f in files], ignore_index=True)
+print("Total samples:", len(df))
 
+X, y = df.iloc[:, :-1], df.iloc[:, -1]
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=42
 )
